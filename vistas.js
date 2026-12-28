@@ -6,11 +6,13 @@ function inicio(){
  const sem=D.historial.filter(s=>s.inicio>=lunes.getTime()),dias=new Set(sem.map(s=>(new Date(s.inicio).getDay()+6)%7));
  const min=Math.round(D.historial.reduce((a,s)=>a+s.dur,0)/60),prs=Object.keys(EJERCICIOS).filter(record).slice(0,4);
  const toca=D.rutinas.find(r=>String(r.dia)===String(d));
- return `<h1>Evolve</h1><div class="t"><div class="fila"><b>Esta semana</b><span class="gris">Entrenos: ${sem.length}</span></div>
+ return `<h1>Evolve</h1><div class="t"><div class="fila"><div><b>Esta semana</b><p class="num">${dias.size}<span class="gris"> de ${D.rutinas.length} días</span></p></div>
+ <svg class="anillo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" pathLength="100" style="opacity:${dias.size?1:0}" stroke-dasharray="${Math.min(100,dias.size/(D.rutinas.length||1)*100)} 100"/></svg></div>
  <div class="semana">${[...'LMXJVSD'].map((x,i)=>`<div><i class="${dias.has(i)?'si':''}"></i>${x}</div>`).join('')}</div></div>
  ${D.activo?'<button class="pri" data-a="seguir">Continuar entrenamiento</button>':toca?`<button class="pri" data-a="empezar" data-id="${toca.id}">Hoy toca ${esc(toca.nombre)}</button>`:'<button class="pri" data-a="ir">Empezar a entrenar</button>'}
  <div class="t"><span class="gris">Tiempo total entrenado</span><div class="num">${Math.floor(min/60)} h ${min%60} min</div></div>
- <h2>Récords</h2><div class="t">${prs.map(i=>`<div class="fila"><span>${nombre(i)}</span><b>${record(i)} kg</b></div>`).join('')||'<span class="gris">Completa tu primer entrenamiento para ver tus récords.</span>'}</div>`}
+ <h2>Récords</h2><div class="t">${prs.map(i=>`<div class="fila"><span>${nombre(i)}</span><b>${record(i)} kg</b></div>`).join('')||'<span class="gris">Completa tu primer entrenamiento para ver tus récords.</span>'}</div>
+ <h2>Copia de seguridad</h2><div class="t"><button data-a="exportar">Guardar copia</button> <label class="subir">Restaurar<input id="copia" type="file" accept=".json" hidden></label></div>`}
 function entrenar(){
  return `<h1>Entrenar</h1><div class="fila"><button data-a="nueva">Crear rutina</button><button data-a="biblio">Biblioteca</button></div><br>
  ${D.rutinas.map(r=>`<div class="t"><div class="fila"><b>${esc(r.nombre)}</b><button data-a="empezar" data-id="${r.id}">Empezar</button></div>

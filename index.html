@@ -6,13 +6,15 @@
 <meta name="theme-color" content="#000000">
 <title>Evolve</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono-v2.png">
 <link rel="stylesheet" href="estilos.css">
 </head><body>
 <main id="vista"></main>
 <div id="descanso" hidden></div>
-<nav id="barra" aria-label="Secciones"></nav>
+<svg id="lgs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<nav class="tabs" aria-label="Secciones"><div id="lens"><div id="lz"><div id="lw"><div id="lc"></div></div></div></div></nav>
+<label id="hp" aria-hidden="true" style="position:fixed;left:-99px"><input type="checkbox" switch></label>
 <script src="datos.js"></script><script src="almacen.js"></script>
 <script src="vistas.js"></script><script src="entreno.js"></script><script src="rutinas.js"></script>
-<script src="app.js"></script>
+<script src="app.js"></script><script src="lente.js"></script>
 </body></html>
